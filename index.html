@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Family First 4.0 — Arsenal Digital para Familias">
+<meta property="og:description" content="30+ apps y herramientas para proteger a tu familia de riesgos digitales. Programa de ISDI México.">
+<title>Family First 4.0 — ISDI México</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#0a0e1a;--card:rgba(255,255,255,0.03);--card-h:rgba(255,255,255,0.06);
+--bdr:rgba(255,255,255,0.06);--t1:#f0f4f8;--t2:#94a3b8;--t3:#64748b;
+--cyan:#06d6a0;--blue:#118ab2;--purple:#7b2cbf;--red:#ef476f;--orange:#f77f00;--yellow:#ffd166;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%}
+
+/* === GRID BG === */
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.012) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0}
+
+.wrap{max-width:820px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+
+/* === HERO === */
+.hero{position:relative;text-align:center;padding:52px 20px 40px;overflow:hidden}
+.hero::before{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(6,214,160,.12) 0%,transparent 70%);top:-180px;left:50%;transform:translateX(-50%);pointer-events:none}
+.badge{display:inline-flex;align-items:center;gap:7px;background:rgba(6,214,160,.08);border:1px solid rgba(6,214,160,.2);padding:5px 16px;border-radius:99px;font-size:10px;font-weight:800;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;position:relative;z-index:1}
+.badge::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(38px,10vw,62px);font-weight:900;letter-spacing:-2px;line-height:1.05;position:relative;z-index:1}
+.hero h1 span{background:linear-gradient(135deg,var(--cyan),var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(14px,3vw,16px);color:var(--t2);max-width:500px;margin:16px auto 0;line-height:1.7;position:relative;z-index:1}
+
+/* === STATS ROW === */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:32px;position:relative;z-index:1}
+.stat{text-align:center}
+.stat-n{font-size:clamp(22px,5vw,28px);font-weight:900;color:var(--cyan)}
+.stat-l{font-size:9px;color:var(--t3);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+
+/* === THREAT BANNER === */
+.threats{margin-top:32px;background:linear-gradient(135deg,rgba(239,71,111,.06),rgba(247,127,0,.03));border:1px solid rgba(239,71,111,.12);border-radius:14px;padding:24px 16px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px;text-align:center}
+.threat .tn{font-size:clamp(18px,4vw,22px);font-weight:900;color:var(--red)}
+.threat .tl{font-size:11px;color:var(--t2);margin-top:3px;line-height:1.4}
+
+/* === FILTER TABS === */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:32px 0 12px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:9px 16px;border-radius:10px;border:1px solid var(--bdr);background:var(--card);color:var(--t3);font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.tab.active{border-color:var(--cyan);background:rgba(6,214,160,.08);color:var(--cyan)}
+.tab[data-c="1"].active{border-color:var(--blue);background:rgba(17,138,178,.08);color:var(--blue)}
+.tab[data-c="2"].active{border-color:var(--purple);background:rgba(123,44,191,.08);color:var(--purple)}
+.tab[data-c="3"].active{border-color:var(--red);background:rgba(239,71,111,.08);color:var(--red)}
+.tab[data-c="4"].active{border-color:var(--orange);background:rgba(247,127,0,.08);color:var(--orange)}
+.tab[data-c="5"].active{border-color:var(--cyan);background:rgba(6,214,160,.08);color:var(--cyan)}
+
+/* === MODULE SECTION === */
+.mod{padding-top:32px;display:none}
+.mod.show{display:block}
+.mod-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.mod-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.mod-label{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-family:ui-monospace,"Courier New",monospace}
+.mod-title{font-size:clamp(20px,4.5vw,26px);font-weight:900;letter-spacing:-.5px}
+.mod-desc{font-size:12px;color:var(--t3);margin-top:1px}
+
+/* === TOOLS GRID === */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+@media(max-width:600px){.tools{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:14px;padding:18px;transition:all .25s;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;border-radius:14px 14px 0 0;opacity:0;transition:opacity .25s}
+.card:hover,.card:active{background:var(--card-h);border-color:rgba(255,255,255,.1);transform:translateY(-2px)}
+.card:hover::before,.card:active::before{opacity:1}
+.card-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.card-emoji{font-size:26px;line-height:1}
+.card-name{font-size:15px;font-weight:800;letter-spacing:-.3px}
+.card-type{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:1px}
+.card-desc{font-size:13px;color:var(--t2);line-height:1.6;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:10px;padding:3px 8px;border-radius:99px;font-weight:700;letter-spacing:.3px}
+.tag-f{background:rgba(6,214,160,.1);color:var(--cyan)}
+.tag-p{background:rgba(255,209,102,.1);color:var(--yellow)}
+.tag-n{background:rgba(255,255,255,.04);color:var(--t2)}
+
+/* === COLORS PER MODULE === */
+.m1 .mod-icon{background:rgba(17,138,178,.12)}
+.m1 .mod-label,.m1 .mod-title,.m1 .card-type{color:var(--blue)}
+.m1 .card::before{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.m2 .mod-icon{background:rgba(123,44,191,.12)}
+.m2 .mod-label,.m2 .mod-title,.m2 .card-type{color:var(--purple)}
+.m2 .card::before{background:linear-gradient(90deg,var(--purple),#c77dff)}
+.m3 .mod-icon{background:rgba(239,71,111,.12)}
+.m3 .mod-label,.m3 .mod-title,.m3 .card-type{color:var(--red)}
+.m3 .card::before{background:linear-gradient(90deg,var(--red),var(--orange))}
+.m4 .mod-icon{background:rgba(247,127,0,.12)}
+.m4 .mod-label,.m4 .mod-title,.m4 .card-type{color:var(--orange)}
+.m4 .card::before{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+.m5 .mod-icon{background:rgba(6,214,160,.12)}
+.m5 .mod-label,.m5 .mod-title,.m5 .card-type{color:var(--cyan)}
+.m5 .card::before{background:linear-gradient(90deg,var(--cyan),var(--blue))}
+
+/* === DIVIDER === */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent);margin-top:32px}
+
+/* === SOS === */
+.sos{padding-top:32px}
+.sos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+@media(max-width:400px){.sos-grid{grid-template-columns:1fr 1fr}}
+.sos-card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:18px 14px;text-align:center}
+.sos-n{font-size:28px;font-weight:900;opacity:.07}
+.sos-t{font-size:13px;font-weight:800;margin-bottom:5px}
+.sos-d{font-size:11px;color:var(--t3);line-height:1.5}
+
+/* === FOOTER === */
+.footer{text-align:center;padding:48px 20px 40px;margin-top:40px;border-top:1px solid var(--bdr)}
+.f-logo{font-size:22px;font-weight:900}
+.f-logo span{background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.f-text{font-size:13px;color:var(--t3);margin-top:12px;line-height:1.7;max-width:420px;margin-left:auto;margin-right:auto}
+.f-badge{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:7px 18px;background:rgba(255,255,255,.03);border:1px solid var(--bdr);border-radius:99px;font-size:11px;color:var(--t2);font-weight:700}
+
+/* Smooth appear */
+.mod{animation:fadeUp .4s ease-out}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">ISDI México · Programa 2025</div>
+  <h1>Family First <span>4.0</span></h1>
+  <p class="hero-sub">Arsenal completo de apps y herramientas para proteger a tu familia de los riesgos digitales: ciberacoso, grooming, deepfakes, adicción y fraudes.</p>
+  <div class="wrap">
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n">30+</div><div class="stat-l">Herramientas</div></div>
+      <div class="stat"><div class="stat-n">5</div><div class="stat-l">Módulos</div></div>
+      <div class="stat"><div class="stat-n">20h</div><div class="stat-l">Formación</div></div>
+      <div class="stat"><div class="stat-n">6</div><div class="stat-l">Semanas</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+<!-- THREATS -->
+<div class="threats">
+  <div class="threat"><div class="tn">4+ hrs</div><div class="tl">Promedio diario de un niño frente a pantallas</div></div>
+  <div class="threat"><div class="tn">8M</div><div class="tl">Deepfakes proyectados en circulación</div></div>
+  <div class="threat"><div class="tn">70%</div><div class="tl">De teens han usado IA generativa</div></div>
+  <div class="threat"><div class="tn">1 de 6</div><div class="tl">Jóvenes afectados por deepfake nudes</div></div>
+</div>
+
+<!-- TABS -->
+<div class="tabs" id="tabs">
+  <div class="tab active" data-c="0" onclick="filter(0)">📋 Todos</div>
+  <div class="tab" data-c="1" onclick="filter(1)">🛡️ Torre de Control</div>
+  <div class="tab" data-c="2" onclick="filter(2)">🧠 Ecosistema Social</div>
+  <div class="tab" data-c="3" onclick="filter(3)">🚨 Gestión de Crisis</div>
+  <div class="tab" data-c="4" onclick="filter(4)">🤖 IA: Riesgos</div>
+  <div class="tab" data-c="5" onclick="filter(5)">🏠 Gobernanza</div>
+</div>
+
+<!-- MODULE 1 -->
+<section class="mod m1 show" data-m="1">
+<div class="mod-head">
+  <div class="mod-icon">🛡️</div>
+  <div><div class="mod-label">Módulo 01</div><div class="mod-title">La Torre de Control</div><div class="mod-desc">Barreras técnicas de seguridad en dispositivos y redes</div></div>
+</div>
+<div class="tools">
+  <div class="card"><div class="card-top"><span class="card-emoji">📱</span><div><div class="card-name">Google Family Link</div><div class="card-type">Control Parental Nativo</div></div></div><div class="card-desc">Gestión de apps, tiempo de pantalla, filtros de contenido y localización GPS en dispositivos Android.</div><div class="tags"><span class="tag tag-f">Gratis</span><span class="tag tag-n">Android</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🍎</span><div><div class="card-name">Apple Screen Time</div><div class="card-type">Control Parental Nativo</div></div></div><div class="card-desc">Limitar tiempo de uso, restringir apps, filtrar contenido y gestionar compras en ecosistema iOS y Mac.</div><div class="tags"><span class="tag tag-f">Gratis</span><span class="tag tag-n">iOS / Mac</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🌐</span><div><div class="card-name">OpenDNS / CleanBrowsing</div><div class="card-type">Filtrado a Nivel de Red</div></div></div><div class="card-desc">Filtrado DNS en el router del hogar: bloquea contenido adulto, malware y sitios peligrosos para todos los dispositivos.</div><div class="tags"><span class="tag tag-f">Gratis</span><span class="tag tag-n">Router</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">📍</span><div><div class="card-name">Life360</div><div class="card-type">Geolocalización Familiar</div></div></div><div class="card-desc">Localización en tiempo real, geocercas inteligentes, alertas de llegada/salida y detección de accidentes.</div><div class="tags"><span class="tag tag-p">Freemium</span><span class="tag tag-n">iOS</span><span class="tag tag-n">Android</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🔍</span><div><div class="card-name">Find My (Apple)</div><div class="card-type">Rastreo de Dispositivos</div></div></div><div class="card-desc">Localiza dispositivos Apple, comparte ubicación familiar y recibe alertas de llegada o salida de ubicaciones.</div><div class="tags"><span class="tag tag-f">Gratis</span><span class="tag tag-n">iOS / Mac</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🔒</span><div><div class="card-name">Qustodio</div><div class="card-type">Suite de Protección Integral</div></div></div><div class="card-desc">Filtrado web avanzado, control por app, monitoreo de llamadas/SMS, reportes detallados y botón de pánico.</div><div class="tags"><span class="tag tag-p">Premium</span><span class="tag tag-n">Multiplataforma</span></div></div>
+</div>
+<div class="divider"></div>
+</section>
+
+<!-- MODULE 2 -->
+<section class="mod m2 show" data-m="2">
+<div class="mod-head">
+  <div class="mod-icon">🧠</div>
+  <div><div class="mod-label">Módulo 02</div><div class="mod-title">El Ecosistema Social</div><div class="mod-desc">Salud mental, redes sociales y seguridad en videojuegos</div></div>
+</div>
+<div class="tools">
+  <div class="card"><div class="card-top"><span class="card-emoji">🐶</span><div><div class="card-name">Bark</div><div class="card-type">Monitor de Redes Sociales</div></div></div><div class="card-desc">IA que monitorea +30 plataformas (Instagram, TikTok, Snapchat, Discord) detectando ciberacoso, depresión y contenido inapropiado.</div><div class="tags"><span class="tag tag-p">Premium</span><span class="tag tag-n">iOS</span><span class="tag tag-n">Android</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">⏰</span><div><div class="card-name">Digital Wellbeing</div><div class="card-type">Bienestar Digital (Google)</div></div></div><div class="card-desc">Estadísticas de uso por app, temporizadores y modo descanso nocturno integrado en Android.</div><div class="tags"><span class="tag tag-f">Gratis</span><span class="tag tag-n">Android</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🎮</span><div><div class="card-name">Roblox Parental Controls</div><div class="card-type">Seguridad en Gaming</div></div></div><div class="card-desc">PIN parental, restricciones de chat, filtros por edad, bloqueo de desconocidos y control de compras in-game.</div><div class="tags"><span class="tag tag-f">Integrado</span><span class="tag tag-n">Multiplataforma</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🕹️</span><div><div class="card-name">Xbox / PS / Nintendo Family</div><div class="card-type">Control Parental de Consola</div></div></div><div class="card-desc">Límites de tiempo, filtros de contenido ESRB/PEGI, gestión de compras y restricción de chat de voz.</div><div class="tags"><span class="tag tag-f">Integrado</span><span class="tag tag-n">Consolas</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">💰</span><div><div class="card-name">App Store / Google Play</div><div class="card-type">Control de Compras</div></div></div><div class="card-desc">Aprobación de descargas, prevención de gastos en Loot Boxes y bloqueo de compras in-app no autorizadas.</div><div class="tags"><span class="tag tag-f">Gratis</span><span class="tag tag-n">iOS</span><span class="tag tag-n">Android</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🌿</span><div><div class="card-name">Canopy</div><div class="card-type">Filtrado Inteligente con IA</div></div></div><div class="card-desc">Detecta imágenes inapropiadas, sexting y contenido dañino en tiempo real antes de que llegue al menor.</div><div class="tags"><span class="tag tag-p">Premium</span><span class="tag tag-n">iOS</span><span class="tag tag-n">Android</span></div></div>
+</div>
+<div class="divider"></div>
+</section>
+
+<!-- MODULE 3 -->
+<section class="mod m3 show" data-m="3">
+<div class="mod-head">
+  <div class="mod-icon">🚨</div>
+  <div><div class="mod-label">Módulo 03</div><div class="mod-title">Gestión de Crisis</div><div class="mod-desc">Protocolos ante grooming, ciberacoso, sexting y fraudes</div></div>
+</div>
+<div class="tools">
+  <div class="card"><div class="card-top"><span class="card-emoji">🛑</span><div><div class="card-name">Take It Down (NCMEC)</div><div class="card-type">Eliminación de Imágenes</div></div></div><div class="card-desc">Plataforma oficial para solicitar eliminación de imágenes íntimas de menores difundidas sin consentimiento.</div><div class="tags"><span class="tag tag-f">Gratis</span><span class="tag tag-n">Web</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🔐</span><div><div class="card-name">Norton Family</div><div class="card-type">Seguridad + Anti-Phishing</div></div></div><div class="card-desc">Filtrado web avanzado, alertas de phishing, supervisión de búsquedas, geofencing y reportes semanales.</div><div class="tags"><span class="tag tag-p">Premium</span><span class="tag tag-n">Multiplataforma</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🕵️</span><div><div class="card-name">Kaspersky Safe Kids</div><div class="card-type">Protección Integral</div></div></div><div class="card-desc">Filtros web, GPS en tiempo real, monitoreo de YouTube, alertas de batería y protección anti-phishing.</div><div class="tags"><span class="tag tag-p">Freemium</span><span class="tag tag-n">iOS</span><span class="tag tag-n">Android</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">📞</span><div><div class="card-name">Policía Cibernética MX: 088</div><div class="card-type">Línea de Emergencia</div></div></div><div class="card-desc">Línea nacional de la Guardia Nacional para reportar delitos digitales contra menores en México. Disponible 24/7.</div><div class="tags"><span class="tag tag-f">Gratis</span><span class="tag tag-n">México</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🛡️</span><div><div class="card-name">Bitdefender Parental</div><div class="card-type">Anti-Malware + Control</div></div></div><div class="card-desc">Antivirus + control parental: monitorea actividad, bloquea apps peligrosas y detecta herramientas de deepfake.</div><div class="tags"><span class="tag tag-p">Premium</span><span class="tag tag-n">Multiplataforma</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">✉️</span><div><div class="card-name">Scamio (Bitdefender)</div><div class="card-type">Detector de Fraudes IA</div></div></div><div class="card-desc">Chatbot de IA que analiza emails, SMS, links y anuncios sospechosos para detectar phishing y estafas.</div><div class="tags"><span class="tag tag-f">Gratis</span><span class="tag tag-n">WhatsApp / Web</span></div></div>
+</div>
+<div class="divider"></div>
+</section>
+
+<!-- MODULE 4 -->
+<section class="mod m4 show" data-m="4">
+<div class="mod-head">
+  <div class="mod-icon">🤖</div>
+  <div><div class="mod-label">Módulo 04</div><div class="mod-title">IA: Riesgos y Oportunidades</div><div class="mod-desc">Deepfakes, prompt engineering e IA educativa</div></div>
+</div>
+<div class="tools">
+  <div class="card"><div class="card-top"><span class="card-emoji">🎓</span><div><div class="card-name">Khanmigo (Khan Academy)</div><div class="card-type">Tutor IA Educativo</div></div></div><div class="card-desc">Tutor personal con IA que guía el aprendizaje en matemáticas, ciencias y humanidades con enfoque socrático.</div><div class="tags"><span class="tag tag-p">Freemium</span><span class="tag tag-n">Web</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">💬</span><div><div class="card-name">ChatGPT (OpenAI)</div><div class="card-type">Asistente IA</div></div></div><div class="card-desc">Prompts para tareas, investigación y creatividad. Incluye configuraciones de seguridad para menores de edad.</div><div class="tags"><span class="tag tag-p">Freemium</span><span class="tag tag-n">Web / App</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🔎</span><div><div class="card-name">Reality Defender</div><div class="card-type">Detector de Deepfakes</div></div></div><div class="card-desc">Analiza video, audio e imágenes para identificar contenido manipulado por IA con alta precisión.</div><div class="tags"><span class="tag tag-p">Enterprise</span><span class="tag tag-n">Web / API</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🧪</span><div><div class="card-name">Hive Moderation</div><div class="card-type">Verificación de Contenido</div></div></div><div class="card-desc">Verifica gratis si una imagen o texto fue generado por IA. Ideal para enseñar pensamiento crítico digital.</div><div class="tags"><span class="tag tag-f">Gratis</span><span class="tag tag-n">Web</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🗣️</span><div><div class="card-name">Palabra de Seguridad</div><div class="card-type">Protocolo Anti-Vishing</div></div></div><div class="card-desc">Crea una palabra clave secreta con tu familia para verificar identidad en llamadas sospechosas de clonación de voz.</div><div class="tags"><span class="tag tag-f">Sin costo</span><span class="tag tag-n">Analógico</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🎨</span><div><div class="card-name">Claude / Midjourney</div><div class="card-type">IA Creativa Supervisada</div></div></div><div class="card-desc">IA generativa para ejercicios creativos padre-hijo: escritura, arte digital y exploración segura del potencial de la IA.</div><div class="tags"><span class="tag tag-p">Freemium</span><span class="tag tag-n">Web</span></div></div>
+</div>
+<div class="divider"></div>
+</section>
+
+<!-- MODULE 5 -->
+<section class="mod m5 show" data-m="5">
+<div class="mod-head">
+  <div class="mod-icon">🏠</div>
+  <div><div class="mod-label">Módulo 05</div><div class="mod-title">Gobernanza Familiar</div><div class="mod-desc">Contratos digitales, confianza progresiva y hábitos saludables</div></div>
+</div>
+<div class="tools">
+  <div class="card"><div class="card-top"><span class="card-emoji">📋</span><div><div class="card-name">Contrato Digital Familiar</div><div class="card-type">Acuerdo Padre-Hijo</div></div></div><div class="card-desc">Plantilla editable: reglas de uso, horarios, consecuencias y compromisos digitales firmados en familia.</div><div class="tags"><span class="tag tag-f">Incluido</span><span class="tag tag-n">Curso</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">📊</span><div><div class="card-name">Microsoft Family Safety</div><div class="card-type">Ecosistema Windows / Xbox</div></div></div><div class="card-desc">Control parental para Windows, Xbox y Edge: límites de tiempo, filtros web y reportes de actividad.</div><div class="tags"><span class="tag tag-f">Gratis</span><span class="tag tag-n">Windows / Xbox</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">⏱️</span><div><div class="card-name">FamilyTime</div><div class="card-type">Gestión de Tiempo</div></div></div><div class="card-desc">Límites diarios, pausas en horas de clase, comida y sueño, SOS y PickMeUp para emergencias familiares.</div><div class="tags"><span class="tag tag-p">Freemium</span><span class="tag tag-n">iOS</span><span class="tag tag-n">Android</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🔑</span><div><div class="card-name">1Password / Bitwarden</div><div class="card-type">Gestor de Contraseñas</div></div></div><div class="card-desc">Bóvedas familiares compartidas, contraseñas únicas y fuertes, autenticación 2FA y protección contra filtraciones.</div><div class="tags"><span class="tag tag-p">Freemium</span><span class="tag tag-n">Multiplataforma</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🌙</span><div><div class="card-name">Modo Focus / No Molestar</div><div class="card-type">Higiene Digital</div></div></div><div class="card-desc">Rutinas de desconexión nativas: silenciar notificaciones durante sueño, estudio y tiempo en familia.</div><div class="tags"><span class="tag tag-f">Integrado</span><span class="tag tag-n">iOS</span><span class="tag tag-n">Android</span></div></div>
+  <div class="card"><div class="card-top"><span class="card-emoji">🌐</span><div><div class="card-name">Aura Family</div><div class="card-type">Protección de Identidad</div></div></div><div class="card-desc">Control parental + protección de identidad + antivirus + alertas de dark web para toda la familia.</div><div class="tags"><span class="tag tag-p">Premium</span><span class="tag tag-n">Multiplataforma</span></div></div>
+</div>
+<div class="divider"></div>
+</section>
+
+<!-- SOS PROTOCOL -->
+<section class="sos show" data-m="0">
+<div class="mod-head">
+  <div class="mod-icon" style="background:rgba(239,71,111,.12)">⚡</div>
+  <div><div class="mod-title" style="color:var(--red)">Protocolo SOS Digital</div><div class="mod-desc">Pasos inmediatos ante una emergencia digital familiar</div></div>
+</div>
+<div class="sos-grid">
+  <div class="sos-card"><div class="sos-n">01</div><div class="sos-t">No borrar evidencia</div><div class="sos-d">Captura de pantalla de chats, perfiles y URLs con fecha y hora.</div></div>
+  <div class="sos-card"><div class="sos-n">02</div><div class="sos-t">Bloquear y reportar</div><div class="sos-d">Bloquea al agresor y reporta en la plataforma. No confrontar.</div></div>
+  <div class="sos-card"><div class="sos-n">03</div><div class="sos-t">Contactar autoridades</div><div class="sos-d">Policía Cibernética MX: 088. NCMEC: Take It Down.</div></div>
+  <div class="sos-card"><div class="sos-n">04</div><div class="sos-t">Apoyo emocional</div><div class="sos-d">Escuchar sin juzgar. Buscar apoyo psicológico profesional.</div></div>
+  <div class="sos-card"><div class="sos-n">05</div><div class="sos-t">Revisar y reforzar</div><div class="sos-d">Auditar controles, cambiar contraseñas, actualizar contrato familiar.</div></div>
+</div>
+</section>
+
+</div><!-- end wrap -->
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="f-logo">Family First <span>4.0</span></div>
+  <div class="f-text">El mejor control parental no se instala en un teléfono,<br>se construye con confianza, diálogo y educación digital.</div>
+  <div class="f-badge">🎓 ISDI México · Liderazgo Parental Digital</div>
+</footer>
+
+<script>
+function filter(n){
+  document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('active')});
+  document.querySelector('.tab[data-c="'+n+'"]').classList.add('active');
+  document.querySelectorAll('.mod').forEach(m=>{
+    if(n===0){m.classList.add('show')}
+    else{m.dataset.m==n?m.classList.add('show'):m.classList.remove('show')}
+  });
+  document.querySelector('.sos').classList.toggle('show',n===0||n===3);
+  window.scrollTo({top:document.querySelector('.tabs').offsetTop-10,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
