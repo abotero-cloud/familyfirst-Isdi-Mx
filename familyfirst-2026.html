@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Family First 4.0 — ISDI México 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#F4F6FB;color:#1A1A2E;padding:1.5rem}
+:root{
+  --navy:#0D1B3E;--blue:#1A5CFF;--teal:#00C8A0;--pink:#FF6B8A;
+  --amber:#F5A623;--soft:#F0F4FF;--card:#fff;
+  --text:#1A1A2E;--muted:#6B7494;--border:#E2E8F8
+}
+.wrap{max-width:680px;margin:0 auto;padding-bottom:2rem}
+.hero{background:var(--navy);border-radius:20px;padding:0;margin-bottom:1.25rem;overflow:hidden;display:grid;grid-template-columns:1fr 180px;min-height:200px}
+.hero-text{padding:1.75rem 1.5rem;display:flex;flex-direction:column;justify-content:center}
+.hero-tag{font-size:10px;font-weight:600;letter-spacing:.1em;color:#7EB8FF;text-transform:uppercase;margin-bottom:.5rem}
+.hero h1{font-size:26px;font-weight:600;color:#fff;line-height:1.2;margin-bottom:.4rem}
+.hero p{font-size:13px;color:#A8C0E8;line-height:1.5}
+.hero-robot{display:flex;align-items:flex-end;justify-content:center;padding:.5rem .5rem 0}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.25rem}
+.stat-card{background:var(--soft);border-radius:12px;padding:.75rem .5rem;text-align:center;border:0.5px solid var(--border)}
+.stat-num{font-size:20px;font-weight:700;color:var(--navy);display:block}
+.stat-lbl{font-size:10px;color:var(--muted);line-height:1.3;margin-top:2px}
+.alert{background:#FFF8E6;border:0.5px solid #F5A62366;border-radius:12px;padding:.9rem 1rem;display:flex;gap:.75rem;align-items:center;margin-bottom:1.25rem}
+.alert-text strong{font-size:13px;font-weight:600;color:#7A4800;display:block;margin-bottom:2px}
+.alert-text p{font-size:12px;color:#9A6010;line-height:1.4}
+.section-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem}
+.module{border:0.5px solid var(--border);border-radius:16px;margin-bottom:.75rem;overflow:hidden;background:var(--card)}
+.mod-header{display:flex;align-items:center;gap:.875rem;padding:1rem 1.25rem;cursor:pointer;user-select:none}
+.mod-header:hover{background:var(--soft)}
+.mod-illo{flex-shrink:0;width:48px;height:48px}
+.mod-info{flex:1}
+.mod-num{font-size:10px;font-weight:600;color:var(--muted);margin-bottom:1px}
+.mod-title{font-size:15px;font-weight:600;color:var(--text)}
+.mod-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.mod-chevron{color:var(--muted);font-size:16px;transition:transform .2s}
+.mod-chevron.open{transform:rotate(180deg)}
+.mod-body{border-top:0.5px solid var(--border);padding:1rem 1.25rem;display:none}
+.mod-body.open{display:block}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:.875rem}
+.tool{background:var(--soft);border-radius:10px;padding:.7rem;border:0.5px solid var(--border)}
+.tool-head{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.tool-icon{font-size:15px;flex-shrink:0}
+.tool-name{font-size:13px;font-weight:600;color:var(--text)}
+.tool-desc{font-size:11px;color:var(--muted);line-height:1.4}
+.tool-tags{margin-top:5px;display:flex;gap:4px;flex-wrap:wrap}
+.tag{font-size:10px;padding:2px 6px;border-radius:20px;font-weight:600}
+.t-free{background:#E0F5EE;color:#0A6B50}
+.t-paid{background:#FDE8E8;color:#9B2626}
+.t-plat{background:#EEF0FF;color:#3A3A8E}
+.checklist{background:#F8FAFF;border-radius:10px;padding:.875rem;border:0.5px solid var(--border)}
+.checklist-lbl{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:.6rem}
+.chk{display:flex;align-items:center;gap:.5rem;padding:.35rem 0;border-bottom:0.5px solid var(--border);cursor:pointer}
+.chk:last-child{border-bottom:none}
+.chkbox{width:18px;height:18px;border:1.5px solid #C0C8E0;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.chkbox.on{background:var(--blue);border-color:var(--blue)}
+.chkbox.on::after{content:'';width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px);display:block}
+.chk-lbl{font-size:12px;color:var(--text)}
+.chk-lbl.done{text-decoration:line-through;color:var(--muted)}
+.sos-section{background:var(--navy);border-radius:16px;padding:1.25rem;margin-bottom:.75rem;display:grid;grid-template-columns:1fr 100px;gap:1rem;align-items:start}
+.sos-title{font-size:13px;font-weight:600;color:var(--pink);margin-bottom:.875rem}
+.sos-step{display:flex;gap:.625rem;margin-bottom:.5rem}
+.sos-dot{width:22px;height:22px;border-radius:50%;background:rgba(255,107,138,.15);border:1px solid rgba(255,107,138,.35);color:var(--pink);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.sos-t{font-size:13px;font-weight:600;color:#fff}
+.sos-d{font-size:11px;color:#7EB8FF;margin-top:1px;line-height:1.35}
+.footer{text-align:center;padding:1.25rem;border-top:0.5px solid var(--border);margin-top:.25rem}
+.footer-quote{font-size:14px;color:var(--muted);line-height:1.6;font-style:italic;max-width:460px;margin:0 auto .5rem}
+.footer-src{font-size:11px;color:#A0A8C0;font-weight:600}
+@media(max-width:520px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-robot{display:none}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .tools-grid{grid-template-columns:1fr}
+  .sos-section{grid-template-columns:1fr}
+  .sos-section svg{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="hero-text">
+    <div class="hero-tag">ISDI México · Programa 2026</div>
+    <h1>Family First 4.0</h1>
+    <p>Arsenal digital para proteger a tu familia de ciberacoso, grooming, deepfakes y fraudes.</p>
+  </div>
+  <div class="hero-robot">
+    <svg width="155" height="185" viewBox="0 0 155 185" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="77" cy="178" rx="42" ry="7" fill="#1A5CFF" opacity=".2"/>
+      <rect x="52" y="148" width="20" height="28" rx="6" fill="#1E3070"/>
+      <rect x="83" y="148" width="20" height="28" rx="6" fill="#1E3070"/>
+      <rect x="47" y="168" width="30" height="10" rx="5" fill="#1A5CFF"/>
+      <rect x="78" y="168" width="30" height="10" rx="5" fill="#1A5CFF"/>
+      <rect x="38" y="90" width="79" height="64" rx="14" fill="#1E3070" stroke="#2A4AAA" stroke-width=".8"/>
+      <rect x="50" y="100" width="55" height="38" rx="8" fill="#0D1B3E"/>
+      <rect x="56" y="107" width="43" height="4" rx="2" fill="#1A5CFF" opacity=".9"/>
+      <rect x="56" y="115" width="30" height="4" rx="2" fill="#00C8A0" opacity=".8"/>
+      <rect x="56" y="123" width="37" height="4" rx="2" fill="#1A5CFF" opacity=".55"/>
+      <circle cx="58" cy="133" r="3.5" fill="#00C8A0"/>
+      <circle cx="68" cy="133" r="3.5" fill="#1A5CFF"/>
+      <circle cx="78" cy="133" r="3.5" fill="#FF6B8A"/>
+      <rect x="14" y="96" width="26" height="16" rx="7" fill="#1E3070" stroke="#2A4AAA" stroke-width=".8"/>
+      <rect x="115" y="96" width="26" height="16" rx="7" fill="#1E3070" stroke="#2A4AAA" stroke-width=".8"/>
+      <path d="M6 106 Q6 96 14 94 Q22 96 22 106 Q22 114 14 117 Q6 114 6 106Z" fill="#1A5CFF" opacity=".9"/>
+      <path d="M11 106 L13.5 109 L18 103" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <rect x="115" y="113" width="22" height="10" rx="5" fill="#2A4AAA"/>
+      <rect x="67" y="79" width="21" height="14" rx="4" fill="#1E3070"/>
+      <rect x="36" y="28" width="83" height="54" rx="16" fill="#1E3070" stroke="#2A4AAA" stroke-width=".8"/>
+      <rect x="46" y="36" width="63" height="38" rx="10" fill="#0D1B3E"/>
+      <circle cx="68" cy="53" r="12" fill="#0A1228"/>
+      <circle cx="68" cy="53" r="9" fill="#1A5CFF"/>
+      <circle cx="68" cy="53" r="4.5" fill="#5B8FFF"/>
+      <circle cx="65" cy="50" r="2.5" fill="#fff" opacity=".6"/>
+      <circle cx="97" cy="53" r="12" fill="#0A1228"/>
+      <circle cx="97" cy="53" r="9" fill="#1A5CFF"/>
+      <circle cx="97" cy="53" r="4.5" fill="#5B8FFF"/>
+      <circle cx="94" cy="50" r="2.5" fill="#fff" opacity=".6"/>
+      <path d="M72 68 Q82.5 74 93 68" stroke="#1A5CFF" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <ellipse cx="36" cy="52" rx="5" ry="8" fill="#2A4AAA"/>
+      <ellipse cx="119" cy="52" rx="5" ry="8" fill="#2A4AAA"/>
+      <rect x="74" y="9" width="7" height="21" rx="3.5" fill="#2A4AAA"/>
+      <circle cx="77.5" cy="7" r="8" fill="#1A5CFF"/>
+      <circle cx="77.5" cy="7" r="4" fill="#5B8FFF"/>
+      <circle cx="76" cy="5.5" r="1.8" fill="#fff" opacity=".6"/>
+    </svg>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-card"><span class="stat-num" style="color:#1A5CFF">4+h</span><span class="stat-lbl">Pantallas al día por niño</span></div>
+  <div class="stat-card"><span class="stat-num" style="color:#FF6B8A">70%</span><span class="stat-lbl">Teens con IA generativa</span></div>
+  <div class="stat-card"><span class="stat-num" style="color:#F5A623">8M</span><span class="stat-lbl">Deepfakes en circulación</span></div>
+  <div class="stat-card"><span class="stat-num" style="color:#00C8A0">1/6</span><span class="stat-lbl">Jóvenes afectados</span></div>
+</div>
+
+<div class="alert">
+  <div style="flex-shrink:0">
+    <svg width="48" height="52" viewBox="0 0 48 52" fill="none">
+      <ellipse cx="24" cy="49" rx="14" ry="3" fill="#F5A623" opacity=".2"/>
+      <rect x="14" y="30" width="20" height="18" rx="6" fill="#F5A623"/>
+      <rect x="18" y="35" width="12" height="8" rx="3" fill="#7A4800" opacity=".3"/>
+      <rect x="20" y="37" width="8" height="3" rx="1.5" fill="#fff" opacity=".6"/>
+      <rect x="8" y="33" width="8" height="8" rx="4" fill="#F5A623"/>
+      <rect x="32" y="33" width="8" height="8" rx="4" fill="#F5A623"/>
+      <rect x="13" y="10" width="22" height="22" rx="9" fill="#F5A623" stroke="#E8922A" stroke-width=".7"/>
+      <circle cx="20.5" cy="20" r="3.5" fill="#F5A623"/>
+      <circle cx="20.5" cy="20" r="2" fill="#fff" opacity=".8"/>
+      <circle cx="27.5" cy="20" r="3.5" fill="#F5A623"/>
+      <circle cx="27.5" cy="20" r="2" fill="#fff" opacity=".8"/>
+      <path d="M20 27 Q24 29 28 27" stroke="#E8922A" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <rect x="21.5" y="4" width="5" height="8" rx="2.5" fill="#E8C460"/>
+      <circle cx="24" cy="3" r="3.5" fill="#F5A623"/>
+      <circle cx="38" cy="8" r="7" fill="#FF6B8A"/>
+      <text x="38" y="12" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">!</text>
+    </svg>
+  </div>
+  <div class="alert-text">
+    <strong>¿Tu hijo ya tiene dispositivo propio?</strong>
+    <p>Sin configuración activa está expuesto desde el primer día. Este programa te da las herramientas para protegerlo — sin drama ni tecnofobia.</p>
+  </div>
+</div>
+
+<div class="section-lbl">Los 5 módulos del programa</div>
+
+<!-- MÓDULO 1 -->
+<div class="module">
+  <div class="mod-header" onclick="tog(this)">
+    <div class="mod-illo">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#EEF4FF"/>
+        <path d="M24 8 Q32 11 33 20 Q33 29 24 34 Q15 29 15 20 Q16 11 24 8Z" fill="#1A5CFF" opacity=".15" stroke="#1A5CFF" stroke-width="1.2"/>
+        <path d="M24 12 Q30 14.5 30.5 21 Q30.5 27 24 31 Q17.5 27 17.5 21 Q18 14.5 24 12Z" fill="#1A5CFF" opacity=".25"/>
+        <circle cx="24" cy="22" r="7" fill="#1E3070"/>
+        <circle cx="21.5" cy="20.5" r="2.5" fill="#1A5CFF"/><circle cx="26.5" cy="20.5" r="2.5" fill="#1A5CFF"/>
+        <circle cx="21.5" cy="20.5" r="1.2" fill="#5B8FFF"/><circle cx="26.5" cy="20.5" r="1.2" fill="#5B8FFF"/>
+        <path d="M21 24.5 Q24 26 27 24.5" stroke="#1A5CFF" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <rect x="22.5" y="12" width="3" height="4" rx="1.5" fill="#2A4AAA"/>
+        <circle cx="24" cy="11" r="2" fill="#1A5CFF"/>
+      </svg>
+    </div>
+    <div class="mod-info">
+      <div class="mod-num">Módulo 01</div>
+      <div class="mod-title">Torre de control</div>
+      <div class="mod-sub">Barreras técnicas en dispositivos y redes</div>
+    </div>
+    <div class="mod-chevron">▾</div>
+  </div>
+  <div class="mod-body">
+    <div class="tools-grid">
+      <div class="tool"><div class="tool-head"><span class="tool-icon">📱</span><span class="tool-name">Google Family Link</span></div><div class="tool-desc">Tiempo de pantalla, filtros y GPS en Android</div><div class="tool-tags"><span class="tag t-free">Gratis</span><span class="tag t-plat">Android</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🍎</span><span class="tool-name">Apple Screen Time</span></div><div class="tool-desc">Límites, restricciones y control de compras iOS</div><div class="tool-tags"><span class="tag t-free">Gratis</span><span class="tag t-plat">iOS</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🌐</span><span class="tool-name">OpenDNS / CleanBrowsing</span></div><div class="tool-desc">Filtrado DNS en el router para toda la casa</div><div class="tool-tags"><span class="tag t-free">Gratis</span><span class="tag t-plat">Router</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">📍</span><span class="tool-name">Life360</span></div><div class="tool-desc">Localización familiar y geocercas inteligentes</div><div class="tool-tags"><span class="tag t-free">Freemium</span><span class="tag t-plat">iOS/Android</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🔒</span><span class="tool-name">Qustodio</span></div><div class="tool-desc">Filtrado avanzado, llamadas y botón de pánico</div><div class="tool-tags"><span class="tag t-paid">Premium</span><span class="tag t-plat">Multi</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🔍</span><span class="tool-name">Find My (Apple)</span></div><div class="tool-desc">Localiza dispositivos Apple y alertas de llegada</div><div class="tool-tags"><span class="tag t-free">Gratis</span><span class="tag t-plat">iOS/Mac</span></div></div>
+    </div>
+    <div class="checklist">
+      <div class="checklist-lbl">Acción del taller — hazlo hoy</div>
+      <div class="chk" onclick="ck(this)"><div class="chkbox"></div><span class="chk-lbl">Activar Family Link o Screen Time</span></div>
+      <div class="chk" onclick="ck(this)"><div class="chkbox"></div><span class="chk-lbl">Configurar DNS en el router del hogar</span></div>
+      <div class="chk" onclick="ck(this)"><div class="chkbox"></div><span class="chk-lbl">Revisar permisos de GPS por app</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULO 2 -->
+<div class="module">
+  <div class="mod-header" onclick="tog(this)">
+    <div class="mod-illo">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#E8F8F2"/>
+        <rect x="15" y="16" width="18" height="18" rx="7" fill="#0A6B50" opacity=".15" stroke="#00C8A0" stroke-width="1.2"/>
+        <rect x="18" y="19" width="12" height="12" rx="5" fill="#0F3D32"/>
+        <circle cx="21.5" cy="24" r="2.5" fill="#00C8A0"/><circle cx="26.5" cy="24" r="2.5" fill="#00C8A0"/>
+        <circle cx="21.5" cy="24" r="1.2" fill="#7FFCE0"/><circle cx="26.5" cy="24" r="1.2" fill="#7FFCE0"/>
+        <path d="M21 28 Q24 30 27 28" stroke="#00C8A0" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <rect x="22.5" y="9" width="3" height="8" rx="1.5" fill="#00C8A0" opacity=".6"/>
+        <circle cx="24" cy="8" r="2.5" fill="#00C8A0"/>
+        <path d="M11 22 Q12.5 19 15 19" stroke="#00C8A0" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".5"/>
+        <path d="M37 22 Q35.5 19 33 19" stroke="#00C8A0" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="mod-info">
+      <div class="mod-num">Módulo 02</div>
+      <div class="mod-title">Ecosistema social</div>
+      <div class="mod-sub">Salud mental, redes y videojuegos</div>
+    </div>
+    <div class="mod-chevron">▾</div>
+  </div>
+  <div class="mod-body">
+    <div class="tools-grid">
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🐶</span><span class="tool-name">Bark</span></div><div class="tool-desc">IA que detecta ciberacoso en +30 plataformas</div><div class="tool-tags"><span class="tag t-paid">Premium</span><span class="tag t-plat">iOS/Android</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🌿</span><span class="tool-name">Canopy</span></div><div class="tool-desc">Detecta sexting e imágenes dañinas en tiempo real</div><div class="tool-tags"><span class="tag t-paid">Premium</span><span class="tag t-plat">iOS/Android</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🎮</span><span class="tool-name">Roblox Controls</span></div><div class="tool-desc">PIN parental, filtros de chat y compras in-game</div><div class="tool-tags"><span class="tag t-free">Gratis</span><span class="tag t-plat">Multi</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🕹️</span><span class="tool-name">Xbox / PS / Nintendo</span></div><div class="tool-desc">Límites de tiempo y control de contenido PEGI</div><div class="tool-tags"><span class="tag t-free">Integrado</span><span class="tag t-plat">Consolas</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">⏰</span><span class="tool-name">Digital Wellbeing</span></div><div class="tool-desc">Estadísticas de uso y modo descanso en Android</div><div class="tool-tags"><span class="tag t-free">Gratis</span><span class="tag t-plat">Android</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">💰</span><span class="tool-name">App Store / Google Play</span></div><div class="tool-desc">Aprobación de descargas y bloqueo de compras</div><div class="tool-tags"><span class="tag t-free">Gratis</span><span class="tag t-plat">iOS/Android</span></div></div>
+    </div>
+    <div class="checklist">
+      <div class="checklist-lbl">Acción del taller</div>
+      <div class="chk" onclick="ck(this)"><div class="chkbox"></div><span class="chk-lbl">Activar controles en consolas esta semana</span></div>
+      <div class="chk" onclick="ck(this)"><div class="chkbox"></div><span class="chk-lbl">Revisar lista de amigos en juegos online</span></div>
+      <div class="chk" onclick="ck(this)"><div class="chkbox"></div><span class="chk-lbl">Hablar sobre privacidad en redes sociales</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULO 3 -->
+<div class="module">
+  <div class="mod-header" onclick="tog(this)">
+    <div class="mod-illo">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#FDE8E8"/>
+        <rect x="15" y="17" width="18" height="17" rx="7" fill="#9B2626" opacity=".15" stroke="#E24B4A" stroke-width="1.2"/>
+        <rect x="18" y="20" width="12" height="11" rx="4.5" fill="#3D0A0A"/>
+        <circle cx="21.5" cy="25" r="2.5" fill="#E24B4A"/><circle cx="26.5" cy="25" r="2.5" fill="#E24B4A"/>
+        <circle cx="21.5" cy="25" r="1.2" fill="#FFA0A0"/><circle cx="26.5" cy="25" r="1.2" fill="#FFA0A0"/>
+        <path d="M21 28.5 Q24 27 27 28.5" stroke="#E24B4A" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <rect x="22.5" y="10" width="3" height="8" rx="1.5" fill="#E24B4A" opacity=".6"/>
+        <circle cx="24" cy="9" r="2.5" fill="#E24B4A"/>
+        <circle cx="35" cy="12" r="6" fill="#FF6B8A"/>
+        <text x="35" y="16" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">!</text>
+      </svg>
+    </div>
+    <div class="mod-info">
+      <div class="mod-num">Módulo 03</div>
+      <div class="mod-title">Gestión de crisis</div>
+      <div class="mod-sub">Grooming, sexting, fraudes y ciberacoso</div>
+    </div>
+    <div class="mod-chevron">▾</div>
+  </div>
+  <div class="mod-body">
+    <div class="tools-grid">
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🛑</span><span class="tool-name">Take It Down</span></div><div class="tool-desc">Elimina imágenes íntimas de menores en línea</div><div class="tool-tags"><span class="tag t-free">Gratis</span><span class="tag t-plat">Web</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">📞</span><span class="tool-name">Policía Cibernética MX</span></div><div class="tool-desc">Línea 088 · 24/7 · Delitos digitales contra menores</div><div class="tool-tags"><span class="tag t-free">24/7</span><span class="tag t-plat">México</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">✉️</span><span class="tool-name">Scamio (Bitdefender)</span></div><div class="tool-desc">IA que detecta phishing en WhatsApp y email</div><div class="tool-tags"><span class="tag t-free">Gratis</span><span class="tag t-plat">Web/WA</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🔐</span><span class="tool-name">Norton Family</span></div><div class="tool-desc">Anti-phishing, búsquedas y geofencing avanzado</div><div class="tool-tags"><span class="tag t-paid">Premium</span><span class="tag t-plat">Multi</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🕵️</span><span class="tool-name">Kaspersky Safe Kids</span></div><div class="tool-desc">Filtros web, GPS y monitoreo de YouTube</div><div class="tool-tags"><span class="tag t-free">Freemium</span><span class="tag t-plat">iOS/Android</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🛡️</span><span class="tool-name">Bitdefender Parental</span></div><div class="tool-desc">Antivirus + control parental multiplataforma</div><div class="tool-tags"><span class="tag t-paid">Premium</span><span class="tag t-plat">Multi</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULO 4 -->
+<div class="module">
+  <div class="mod-header" onclick="tog(this)">
+    <div class="mod-illo">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#EEEDFE"/>
+        <rect x="15" y="17" width="18" height="17" rx="7" fill="#3C3489" opacity=".15" stroke="#7F77DD" stroke-width="1.2"/>
+        <rect x="18" y="20" width="12" height="11" rx="4.5" fill="#1A1640"/>
+        <circle cx="21.5" cy="25" r="2.5" fill="#7F77DD"/><circle cx="26.5" cy="25" r="2.5" fill="#7F77DD"/>
+        <circle cx="21.5" cy="25" r="1.2" fill="#C5C2F8"/><circle cx="26.5" cy="25" r="1.2" fill="#C5C2F8"/>
+        <path d="M21 28.5 Q24 30 27 28.5" stroke="#7F77DD" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <rect x="22.5" y="10" width="3" height="8" rx="1.5" fill="#7F77DD" opacity=".6"/>
+        <circle cx="24" cy="9" r="2.5" fill="#7F77DD"/>
+        <line x1="35" y1="16" x2="35" y2="21" stroke="#AFA9EC" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="32.5" y1="18.5" x2="37.5" y2="18.5" stroke="#AFA9EC" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="11" y1="19" x2="11" y2="23" stroke="#AFA9EC" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+        <line x1="9" y1="21" x2="13" y2="21" stroke="#AFA9EC" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+      </svg>
+    </div>
+    <div class="mod-info">
+      <div class="mod-num">Módulo 04</div>
+      <div class="mod-title">IA: riesgos y oportunidades</div>
+      <div class="mod-sub">Deepfakes, prompt engineering e IA educativa</div>
+    </div>
+    <div class="mod-chevron">▾</div>
+  </div>
+  <div class="mod-body">
+    <div class="tools-grid">
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🎓</span><span class="tool-name">Khanmigo</span></div><div class="tool-desc">Tutor de IA socrático para aprendizaje guiado</div><div class="tool-tags"><span class="tag t-free">Freemium</span><span class="tag t-plat">Web</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🔎</span><span class="tool-name">Hive Moderation</span></div><div class="tool-desc">Verifica si una imagen fue generada por IA</div><div class="tool-tags"><span class="tag t-free">Gratis</span><span class="tag t-plat">Web</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🗣️</span><span class="tool-name">Palabra de seguridad</span></div><div class="tool-desc">Código secreto familiar contra clonación de voz</div><div class="tool-tags"><span class="tag t-free">Sin costo</span><span class="tag t-plat">Analógico</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">💬</span><span class="tool-name">ChatGPT</span></div><div class="tool-desc">Prompts para tareas con configuraciones para menores</div><div class="tool-tags"><span class="tag t-free">Freemium</span><span class="tag t-plat">Web/App</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🔎</span><span class="tool-name">Reality Defender</span></div><div class="tool-desc">Analiza video, audio e imágenes para detectar deepfakes</div><div class="tool-tags"><span class="tag t-paid">Enterprise</span><span class="tag t-plat">Web</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🎨</span><span class="tool-name">Claude / Midjourney</span></div><div class="tool-desc">IA creativa supervisada con tus hijos</div><div class="tool-tags"><span class="tag t-free">Freemium</span><span class="tag t-plat">Web</span></div></div>
+    </div>
+    <div class="checklist">
+      <div class="checklist-lbl">Ejercicio del taller — en vivo</div>
+      <div class="chk" onclick="ck(this)"><div class="chkbox"></div><span class="chk-lbl">Detectar una imagen falsa con Hive</span></div>
+      <div class="chk" onclick="ck(this)"><div class="chkbox"></div><span class="chk-lbl">Crear su palabra de seguridad familiar hoy</span></div>
+      <div class="chk" onclick="ck(this)"><div class="chkbox"></div><span class="chk-lbl">Hacer una pregunta a Khanmigo juntos</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULO 5 -->
+<div class="module">
+  <div class="mod-header" onclick="tog(this)">
+    <div class="mod-illo">
+      <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#E1F5EE"/>
+        <path d="M24 11 L34 19 L34 35 L14 35 L14 19 Z" fill="#0A6B50" opacity=".12" stroke="#00C8A0" stroke-width="1.2" stroke-linejoin="round"/>
+        <rect x="19" y="26" width="10" height="9" rx="3" fill="#0F3D32"/>
+        <circle cx="21.5" cy="30" r="2" fill="#00C8A0"/><circle cx="26.5" cy="30" r="2" fill="#00C8A0"/>
+        <circle cx="21.5" cy="30" r="1" fill="#7FFCE0"/><circle cx="26.5" cy="30" r="1" fill="#7FFCE0"/>
+        <path d="M24 12 L33 19" stroke="#00C8A0" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+        <path d="M24 12 L15 19" stroke="#00C8A0" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+        <circle cx="35" cy="13" r="6" fill="#00C8A0"/>
+        <path d="M32 13 L34.2 15.5 L38 11" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </div>
+    <div class="mod-info">
+      <div class="mod-num">Módulo 05</div>
+      <div class="mod-title">Gobernanza familiar</div>
+      <div class="mod-sub">Contratos, confianza y hábitos digitales</div>
+    </div>
+    <div class="mod-chevron">▾</div>
+  </div>
+  <div class="mod-body">
+    <div class="tools-grid">
+      <div class="tool"><div class="tool-head"><span class="tool-icon">📋</span><span class="tool-name">Contrato Digital Familiar</span></div><div class="tool-desc">Plantilla editable de reglas y compromisos</div><div class="tool-tags"><span class="tag t-free">Incluido</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🔑</span><span class="tool-name">1Password / Bitwarden</span></div><div class="tool-desc">Bóveda familiar de contraseñas + 2FA</div><div class="tool-tags"><span class="tag t-free">Freemium</span><span class="tag t-plat">Multi</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">📊</span><span class="tool-name">Microsoft Family Safety</span></div><div class="tool-desc">Control para Windows, Xbox y Edge</div><div class="tool-tags"><span class="tag t-free">Gratis</span><span class="tag t-plat">Windows</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">⏱️</span><span class="tool-name">FamilyTime</span></div><div class="tool-desc">Límites diarios, pausas y SOS de emergencia</div><div class="tool-tags"><span class="tag t-free">Freemium</span><span class="tag t-plat">iOS/Android</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🌙</span><span class="tool-name">Modo Focus / No molestar</span></div><div class="tool-desc">Rutinas de desconexión para sueño y familia</div><div class="tool-tags"><span class="tag t-free">Integrado</span><span class="tag t-plat">iOS/Android</span></div></div>
+      <div class="tool"><div class="tool-head"><span class="tool-icon">🌐</span><span class="tool-name">Aura Family</span></div><div class="tool-desc">Control parental + protección de identidad familiar</div><div class="tool-tags"><span class="tag t-paid">Premium</span><span class="tag t-plat">Multi</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOS -->
+<div class="sos-section">
+  <div>
+    <div class="sos-title">⚡ Protocolo SOS digital — cuando algo sale mal</div>
+    <div class="sos-step"><div class="sos-dot">1</div><div><div class="sos-t">No borrar evidencia</div><div class="sos-d">Captura chats, perfiles y URLs con fecha y hora.</div></div></div>
+    <div class="sos-step"><div class="sos-dot">2</div><div><div class="sos-t">Bloquear y reportar</div><div class="sos-d">Bloquea en la plataforma. No confrontar al agresor.</div></div></div>
+    <div class="sos-step"><div class="sos-dot">3</div><div><div class="sos-t">Contactar autoridades</div><div class="sos-d">Policía Cibernética MX: 088 · NCMEC: Take It Down</div></div></div>
+    <div class="sos-step"><div class="sos-dot">4</div><div><div class="sos-t">Apoyo emocional primero</div><div class="sos-d">Escuchar sin juzgar. Buscar apoyo psicológico.</div></div></div>
+    <div class="sos-step"><div class="sos-dot">5</div><div><div class="sos-t">Auditar y reforzar</div><div class="sos-d">Cambiar contraseñas. Actualizar contrato familiar.</div></div></div>
+  </div>
+  <div style="display:flex;align-items:flex-end;justify-content:center">
+    <svg width="90" height="140" viewBox="0 0 90 140" fill="none">
+      <ellipse cx="45" cy="136" rx="28" ry="5" fill="#1A5CFF" opacity=".15"/>
+      <rect x="30" y="108" width="13" height="24" rx="5" fill="#1E3070"/>
+      <rect x="47" y="108" width="13" height="24" rx="5" fill="#1E3070"/>
+      <rect x="26" y="124" width="20" height="8" rx="4" fill="#FF6B8A"/>
+      <rect x="44" y="124" width="20" height="8" rx="4" fill="#FF6B8A"/>
+      <rect x="22" y="62" width="46" height="50" rx="10" fill="#1E3070"/>
+      <path d="M45 78 C45 78 38 73 38 79 C38 83 45 88 45 88 C45 88 52 83 52 79 C52 73 45 78 45 78Z" fill="#FF6B8A" opacity=".7"/>
+      <rect x="8" y="67" width="16" height="10" rx="5" fill="#1E3070"/>
+      <rect x="66" y="67" width="16" height="10" rx="5" fill="#1E3070"/>
+      <circle cx="8" cy="72" r="7" fill="#2A4AAA"/>
+      <circle cx="82" cy="72" r="7" fill="#2A4AAA"/>
+      <rect x="38" y="52" width="14" height="12" rx="4" fill="#1E3070"/>
+      <rect x="18" y="18" width="54" height="36" rx="12" fill="#1E3070"/>
+      <rect x="24" y="23" width="42" height="26" rx="8" fill="#0D1B3E"/>
+      <ellipse cx="36" cy="34" rx="7" ry="6" fill="#0A1228"/>
+      <ellipse cx="36" cy="34" rx="5" ry="4.5" fill="#1A5CFF"/>
+      <ellipse cx="36" cy="34" rx="2.5" ry="2.5" fill="#5B8FFF"/>
+      <circle cx="34.5" cy="32.5" r="1.5" fill="#fff" opacity=".5"/>
+      <ellipse cx="54" cy="34" rx="7" ry="6" fill="#0A1228"/>
+      <ellipse cx="54" cy="34" rx="5" ry="4.5" fill="#1A5CFF"/>
+      <ellipse cx="54" cy="34" rx="2.5" ry="2.5" fill="#5B8FFF"/>
+      <circle cx="52.5" cy="32.5" r="1.5" fill="#fff" opacity=".5"/>
+      <path d="M36 43 Q45 49 54 43" stroke="#FF6B8A" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <rect x="42" y="5" width="6" height="15" rx="3" fill="#2A4AAA"/>
+      <circle cx="45" cy="4" r="5" fill="#FF6B8A"/>
+      <circle cx="45" cy="4" r="2.5" fill="#FFA0C0"/>
+    </svg>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-quote">"El mejor control parental no se instala en un teléfono. Se construye con confianza, diálogo y educación digital."</div>
+  <div class="footer-src">ISDI México · Family First 4.0 · Liderazgo Parental Digital · 2026</div>
+</div>
+
+</div>
+<script>
+function tog(h){
+  const b=h.nextElementSibling,c=h.querySelector('.mod-chevron');
+  b.classList.toggle('open');
+  c.classList.toggle('open',b.classList.contains('open'));
+}
+function ck(i){
+  const b=i.querySelector('.chkbox'),l=i.querySelector('.chk-lbl');
+  const o=b.classList.toggle('on');
+  l.classList.toggle('done',o);
+}
+document.querySelector('.mod-header').click();
+</script>
+</body>
+</html>
